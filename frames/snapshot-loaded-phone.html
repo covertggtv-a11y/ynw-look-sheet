@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>YNW · Snapshot · Chase loaded · phone</title>
+<style>
+  :root{
+    --canvas:#f6f7f9; --panel:#ffffff; --line:#e6e8ee;
+    --ink:#12141a; --mute:#5c6470; --act:#2563eb;
+    --act-soft:#eef3fe; --act-line:#d5e2fb;
+    --in:#16794a; --out:#b4342b; --wait:#8a6212;
+    --r-card:14px; --r-ctl:8px; --r-pill:999px; --g:20px;
+    --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);
+    box-shadow:0 1px 2px rgba(16,20,30,.03)}
+  .ex{font-size:10px;font-weight:650;letter-spacing:.09em;color:var(--mute);
+    border:1px solid var(--line);background:var(--panel);border-radius:var(--r-pill);padding:4px 8px;
+    white-space:nowrap}
+  .tag{font-size:9px;font-weight:700;letter-spacing:.09em;color:var(--mute);
+    vertical-align:.28em;margin-right:5px}
+  .act{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--act);color:#fff;border:0;border-radius:var(--r-pill);
+    font:650 15px/1 var(--sans);letter-spacing:-.02em;height:44px;padding:0 22px;cursor:pointer;
+    white-space:nowrap;flex-shrink:0}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .chip{font-size:11px;font-weight:600;letter-spacing:-.005em;border-radius:var(--r-pill);
+    padding:4px 9px;white-space:nowrap;border:1px solid var(--line);color:var(--mute);background:#fbfcfd}
+  .chip.on{color:var(--in);background:#eef7f2;border-color:#cfe6da}
+  .chip.wait{color:var(--wait);background:#fdf6e6;border-color:#eddfba}
+
+  html,body{width:390px;height:844px;overflow:hidden}
+  .phone{width:390px;height:844px;display:flex;flex-direction:column;background:var(--canvas)}
+  .status{height:52px;padding:14px 22px 0;display:flex;align-items:center;justify-content:space-between;
+    font-size:15px;font-weight:600;letter-spacing:-.02em;flex-shrink:0}
+  .status .sys{display:flex;align-items:center;gap:6px}
+  .status svg{display:block}
+  header.top{padding:2px 18px 10px;flex-shrink:0}
+  header.top .hrow{height:38px;display:flex;align-items:center;justify-content:space-between}
+  header.top h1{font-size:23px;font-weight:650;letter-spacing:-.035em}
+  header.top .sub{margin-top:2px;font-size:14.5px;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
+  main{flex:1;padding:2px 16px 14px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+  .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--mute);padding:0 3px;text-transform:uppercase}
+  .hit{padding:16px 17px 14px}
+  .hit .big{font-size:41px;font-weight:650;letter-spacing:-.042em;line-height:1.02}
+  .hit .big small{font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--mute)}
+  .hit .cap{margin-top:5px;font-size:13.5px;color:var(--mute);letter-spacing:-.01em}
+  .hit .tldr{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+    font-size:14.5px;line-height:1.4;letter-spacing:-.015em}
+  .spark{display:block;width:100%;height:74px;margin-top:12px}
+  .sparkfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);
+    letter-spacing:-.005em;margin-top:2px}
+  .rows>*{padding:12px 16px}
+  .rows>*+*{border-top:1px solid var(--line)}
+  .move{display:grid;grid-template-columns:20px 1fr;gap:9px;align-items:start}
+  .move .n{font-size:12.5px;font-weight:700;color:var(--mute);padding-top:1px}
+  .move p{font-size:14px;line-height:1.38;letter-spacing:-.012em}
+  .miss{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .miss .nm{font-size:14.5px;letter-spacing:-.015em}
+  .note{font-size:12.5px;line-height:1.38;color:var(--mute);padding:0 3px;letter-spacing:-.008em}
+  .line{font-size:14.5px;letter-spacing:-.015em;padding:0 3px}
+  .act{width:100%;flex-shrink:0}
+  .push{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  /* account cards */
+  .acct{padding:0;overflow:hidden}
+  .acct .ah{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px}
+  .acct .ah .nm{font-size:15px;font-weight:600;letter-spacing:-.02em}
+  .fields{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  .fields>div{padding:10px 15px 12px}
+  .fields>div+div{border-left:1px solid var(--line)}
+  .fl{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
+  .typed{margin-top:6px;border:1px solid var(--line);border-radius:var(--r-ctl);background:#fff;
+    padding:7px 9px;font-size:14.5px;font-weight:600}
+  .derived{margin-top:6px;padding:7px 0 0;font-size:16px;font-weight:650}
+  .derived.miss{padding-top:9px;font-size:14px;font-weight:400;color:var(--mute)}
+  .fnote{margin-top:5px;font-size:10.5px;color:var(--mute);letter-spacing:-.005em}
+  .total{display:flex;align-items:center;justify-content:space-between;padding:13px 16px}
+  .total .tl{font-size:13.5px;color:var(--mute);letter-spacing:-.01em}
+  .total .tv{font-size:17px;font-weight:650}
+  nav.tab{flex-shrink:0;background:var(--panel);border-top:1px solid var(--line);
+    padding:7px 8px 20px;display:grid;grid-template-columns:repeat(4,1fr)}
+  nav.tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:36px;color:var(--mute);text-decoration:none;font-size:10px;font-weight:600}
+  nav.tab a.on{color:var(--act)}
+  nav.tab svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div class="phone"><div class="status"><span>9:41</span><span class="sys" aria-hidden="true">
+<svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx=".5"/><rect x="4.5" y="5" width="3" height="7" rx=".5"/><rect x="9" y="2.5" width="3" height="9.5" rx=".5"/><rect x="13.5" y="0" width="3" height="12" rx=".5"/></svg>
+<svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8.2A6.4 6.4 0 0 1 15 8.2" stroke-linecap="round"/><path d="M4.2 9.6a3.6 3.6 0 0 1 7.6 0" stroke-linecap="round"/><circle cx="8" cy="11" r=".8" fill="currentColor" stroke="none"/></svg>
+<svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y="1" width="21" height="10" rx="2.2" stroke="currentColor" fill="none" stroke-width="1"/><rect x="2" y="2.6" width="17" height="6.8" rx="1.2" fill="currentColor"/><rect x="22.2" y="4" width="1.8" height="4" rx=".6" fill="currentColor"/></svg>
+</span></div>
+  <header class="top"><div class="hrow"><h1>Snapshot</h1><span class="ex">EXAMPLE</span></div>
+    <p class="sub">Let’s make sure these numbers are correct.</p></header>
+  <main>
+    <section class="card acct">
+      <div class="ah"><span class="nm">Amex</span><span class="chip on">Year CSV on file</span></div>
+      <div class="fields">
+        <div><p class="fl">Ending balance</p>
+          <div class="typed num"><span class="tag">EXAMPLE</span>$4,218.40</div>
+          <p class="fnote">you type this</p></div>
+        <div><p class="fl">Year spend</p><div class="derived num"><span class="tag">EXAMPLE</span>$63,420</div><p class="fnote">from the CSV</p></div>
+      </div></section><section class="card acct">
+      <div class="ah"><span class="nm">Apple Card</span><span class="chip on">Year CSV on file</span></div>
+      <div class="fields">
+        <div><p class="fl">Ending balance</p>
+          <div class="typed num"><span class="tag">EXAMPLE</span>$612.55</div>
+          <p class="fnote">you type this</p></div>
+        <div><p class="fl">Year spend</p><div class="derived num"><span class="tag">EXAMPLE</span>$9,840</div><p class="fnote">from the CSV</p></div>
+      </div></section><section class="card acct">
+      <div class="ah"><span class="nm">Chase</span><span class="chip on">Year CSV on file</span></div>
+      <div class="fields">
+        <div><p class="fl">Ending balance</p>
+          <div class="typed num"><span class="tag">EXAMPLE</span>$1,905.20</div>
+          <p class="fnote">you type this</p></div>
+        <div><p class="fl">Year spend</p><div class="derived num"><span class="tag">EXAMPLE</span>$28,160</div><p class="fnote">from the CSV</p></div>
+      </div></section>
+    <section class="card total"><span class="tl">Year spend on file</span>
+      <span class="tv num"><span class="tag">EXAMPLE</span>$101,420</span></section>
+    <div class="push">
+      <p class="note">Ending balances are typed by you. Year spend is read from the CSV in dollars.</p>
+      <p class="line">Check the figures, then save.</p>
+      <button class="act" type="button">Save</button>
+    </div>
+  </main><nav class="tab"><a class="" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1z"/></svg>Home</a><a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>Snapshot</a><a class="" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.8v8.4M9.6 9.4c.6-.7 1.5-1 2.5-1 1.6 0 2.6.8 2.6 2.1 0 2.9-4.7 1.6-4.7 4.2 0 1.2 1 2.1 2.6 2.1 1.1 0 2-.4 2.5-1"/></svg>Spend</a><a class="" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.2"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.6 1.2c0 1.6-2.3 2-2.3 3.6"/><circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"/></svg>Ask</a></nav></div>
+</body>
+</html>

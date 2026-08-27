@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>YNW · Snapshot · Chase empty · desktop</title>
+<style>
+  :root{
+    --canvas:#f6f7f9; --panel:#ffffff; --line:#e6e8ee;
+    --ink:#12141a; --mute:#5c6470; --act:#2563eb;
+    --act-soft:#eef3fe; --act-line:#d5e2fb;
+    --in:#16794a; --out:#b4342b; --wait:#8a6212;
+    --r-card:14px; --r-ctl:8px; --r-pill:999px; --g:20px;
+    --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);
+    box-shadow:0 1px 2px rgba(16,20,30,.03)}
+  .ex{font-size:10px;font-weight:650;letter-spacing:.09em;color:var(--mute);
+    border:1px solid var(--line);background:var(--panel);border-radius:var(--r-pill);padding:4px 8px;
+    white-space:nowrap}
+  .tag{font-size:9px;font-weight:700;letter-spacing:.09em;color:var(--mute);
+    vertical-align:.28em;margin-right:5px}
+  .act{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--act);color:#fff;border:0;border-radius:var(--r-pill);
+    font:650 15px/1 var(--sans);letter-spacing:-.02em;height:44px;padding:0 22px;cursor:pointer;
+    white-space:nowrap;flex-shrink:0}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .chip{font-size:11px;font-weight:600;letter-spacing:-.005em;border-radius:var(--r-pill);
+    padding:4px 9px;white-space:nowrap;border:1px solid var(--line);color:var(--mute);background:#fbfcfd}
+  .chip.on{color:var(--in);background:#eef7f2;border-color:#cfe6da}
+  .chip.wait{color:var(--wait);background:#fdf6e6;border-color:#eddfba}
+
+  html,body{width:1440px;height:900px;overflow:hidden}
+  .app{width:1440px;height:900px;display:flex;background:var(--canvas)}
+  .side{width:240px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;padding:20px 12px 18px}
+  .brand{display:flex;align-items:center;gap:10px;padding:0 8px 20px}
+  .brand .mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:-.03em}
+  .brand .wm{font-size:14.5px;font-weight:650;letter-spacing:-.01em}
+  .side nav{display:flex;flex-direction:column;gap:2px}
+  .side nav a{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:var(--r-ctl);
+    color:var(--mute);text-decoration:none;font-size:14px;font-weight:550;letter-spacing:-.012em}
+  .side nav a svg{width:19px;height:19px;flex-shrink:0}
+  .side nav a.on{background:var(--act-soft);color:var(--act);font-weight:650}
+  .side-foot{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line)}
+  .side-foot .who{font-size:13px;font-weight:600;letter-spacing:-.015em}
+  .side-foot .who-sub{margin-top:2px;font-size:11.5px;color:var(--mute)}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;padding:30px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:20px}
+  .top h1{font-size:26px;font-weight:650;letter-spacing:-.035em}
+  .top .sub{margin-top:5px;font-size:15px;letter-spacing:-.015em;color:var(--mute)}
+  .top .sub.strong{color:var(--ink)}
+  .top .tr{display:flex;align-items:center;gap:10px}
+  .main{--g:20px}
+  .grid{display:grid;gap:20px;min-height:0}
+  .ch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    padding:14px 18px;border-bottom:1px solid var(--line)}
+  .ch>div{min-width:0}
+  .ch h2{font-size:13.5px;font-weight:650;letter-spacing:-.012em}
+  .ch .chsub{margin-top:3px;font-size:12px;color:var(--mute);letter-spacing:-.005em}
+  .cb{padding:16px 18px}
+  .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+  .hit .big{font-size:52px;font-weight:650;letter-spacing:-.045em;line-height:1}
+  .hit .big small{font-size:24px;font-weight:600;letter-spacing:-.03em;color:var(--mute)}
+  .hit .cap{margin-top:6px;font-size:14.5px;color:var(--mute);letter-spacing:-.012em}
+  .hit .tldr{margin-top:14px;font-size:16px;line-height:1.4;letter-spacing:-.018em;max-width:46ch}
+  .spark{display:block;width:100%;height:158px;margin-top:14px}
+  .sparkfoot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:4px}
+  .rows>*{padding:13px 18px}
+  .rows>*+*{border-top:1px solid var(--line)}
+  .move{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+  .move .n{font-size:13px;font-weight:700;color:var(--mute);padding-top:1px}
+  .move p{font-size:14.5px;line-height:1.4;letter-spacing:-.015em}
+  .miss{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .miss .nm{font-size:14.5px;letter-spacing:-.015em}
+  .plan{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .plan .pn{font-size:14.5px;letter-spacing:-.015em}
+  .plan .pv{font-size:14.5px;font-weight:600}
+  .plan.sum{background:#fbfcfd}
+  .plan.sum .pn{font-weight:600}
+  .plan.sum .pv{font-size:16px;font-weight:650}
+  .note{font-size:12.5px;line-height:1.4;color:var(--mute);letter-spacing:-.008em}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;
+    border-top:1px solid var(--line);background:#fbfcfd;border-radius:0 0 13px 13px}
+  .cta .line{font-size:14.5px;letter-spacing:-.015em}
+  .cta .line span{display:block;margin-top:3px;font-size:12.5px;color:var(--mute)}
+  .fields{display:grid;grid-template-columns:1fr 1fr}
+  .fields>div{padding:14px 18px 16px;min-width:0}
+  .fields>div+div{border-left:1px solid var(--line)}
+  .fl{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
+  .typed{margin-top:7px;border:1px solid var(--line);border-radius:var(--r-ctl);background:#fff;
+    padding:9px 11px;font-size:16px;font-weight:600}
+  .derived{margin-top:7px;padding:9px 0 0;font-size:20px;font-weight:650}
+  .derived.none{padding-top:11px;font-size:15px;font-weight:400;color:var(--mute)}
+  .fnote{margin-top:6px;font-size:11px;color:var(--mute);letter-spacing:-.005em}
+  .emptybar{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 18px;border-top:1px solid var(--line);background:var(--act-soft);
+    border-radius:0 0 13px 13px}
+  .emptybar .line{font-size:14.5px;font-weight:550;letter-spacing:-.015em}
+
+  .grid{min-height:0}
+  .grid-home{grid-template-columns:1.5fr 1fr;align-items:stretch}
+  .col{display:flex;flex-direction:column;gap:var(--g);min-width:0}
+  .col>section:last-child{flex:1}
+  .grid-snap{grid-template-columns:repeat(3,1fr);
+    grid-template-areas:"a b c" "d d e";grid-template-rows:auto auto;align-items:stretch}
+  .grid-snap>section{display:flex;flex-direction:column;min-width:0}
+  .grid-snap .foot-strip{margin-top:auto;padding:12px 18px;border-top:1px solid var(--line)}
+  .grid-snap .emptybar{margin-top:auto}
+  .grid-snap .cta{margin-top:auto}
+  .bar{display:flex;height:10px;border-radius:var(--r-pill);overflow:hidden;background:var(--line);margin-top:16px}
+  .bar i{display:block;height:100%}
+  .legend>div{display:grid;grid-template-columns:14px 1fr auto auto;gap:12px;align-items:center;
+    padding:11px 0;font-size:14px;letter-spacing:-.012em}
+  .legend>div+div{border-top:1px solid var(--line)}
+  .legend .dot{width:10px;height:10px;border-radius:3px}
+  .legend .lv{font-weight:600}
+  .legend .lp{color:var(--mute);font-size:12.5px;min-width:44px;text-align:right}
+  .legend .off{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="app"><aside class="side"><div class="brand"><span class="mark">Y</span><span class="wm">YNW</span></div><nav><a class="" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg><span>Snapshot</span></a><a class="" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.8v8.4M9.6 9.4c.6-.7 1.5-1 2.5-1 1.6 0 2.6.8 2.6 2.1 0 2.9-4.7 1.6-4.7 4.2 0 1.2 1 2.1 2.6 2.1 1.1 0 2-.4 2.5-1"/></svg><span>Spend</span></a><a class="" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.2"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.6 1.2c0 1.6-2.3 2-2.3 3.6"/><circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"/></svg><span>Ask</span></a></nav><div class="side-foot"><p class="who">Paul</p><p class="who-sub">Household &amp; products</p></div></aside><div class="main">
+  <div class="top">
+    <div><h1>Snapshot</h1><p class="sub strong">Let’s make sure these numbers are correct.</p></div>
+    <div class="tr"><span class="ex">EXAMPLE FIGURES</span></div>
+  </div>
+  <div class="grid grid-snap">
+    <section class="card" style="grid-area:a">
+      <div class="ch"><h2>Amex</h2><span class="chip on">Year CSV on file</span></div>
+      <div class="fields">
+        <div><p class="fl">Ending balance</p>
+          <div class="typed num"><span class="tag">EXAMPLE</span>$4,218.40</div>
+          <p class="fnote">you type this</p></div>
+        <div><p class="fl">Year spend</p><div class="derived num"><span class="tag">EXAMPLE</span>$63,420</div><p class="fnote">from the CSV</p></div>
+      </div><div class="foot-strip"><p class="note">Year covered · Sep 2025 – Aug 2026</p></div></section><section class="card" style="grid-area:b">
+      <div class="ch"><h2>Apple Card</h2><span class="chip on">Year CSV on file</span></div>
+      <div class="fields">
+        <div><p class="fl">Ending balance</p>
+          <div class="typed num"><span class="tag">EXAMPLE</span>$612.55</div>
+          <p class="fnote">you type this</p></div>
+        <div><p class="fl">Year spend</p><div class="derived num"><span class="tag">EXAMPLE</span>$9,840</div><p class="fnote">from the CSV</p></div>
+      </div><div class="foot-strip"><p class="note">Year covered · Sep 2025 – Aug 2026</p></div></section><section class="card" style="grid-area:c">
+      <div class="ch"><h2>Chase</h2><span class="chip wait">No year CSV yet</span></div>
+      <div class="fields">
+        <div><p class="fl">Ending balance</p>
+          <div class="typed num"><span class="tag">EXAMPLE</span>$1,905.20</div>
+          <p class="fnote">you type this</p></div>
+        <div><p class="fl">Year spend</p><div class="derived none">nothing yet</div><p class="fnote">from the CSV</p></div>
+      </div><div class="emptybar"><span class="line">Chase year CSV belongs here.</span><button class="act" type="button">Attach</button></div></section>
+    <section class="card" style="grid-area:d">
+      <div class="ch"><div><h2>Year spend on file</h2><p class="chsub">Amex and Apple years only — Chase still out</p></div>
+        <span class="ex">EXAMPLE</span></div>
+      <div class="cb">
+        <div style="display:flex;align-items:baseline;gap:14px">
+          <span class="num" style="font-size:36px;font-weight:650;letter-spacing:-.042em">$73,260</span>
+          <span class="note">dollars spent across the years on file — not a row count</span>
+        </div>
+        <div class="bar"><i style="width:86.57%;background:#2563eb"></i><i style="width:13.43%;background:#7ea9f3"></i></div>
+        <div class="legend" style="margin-top:10px"><div><span class="dot" style="background:#2563eb"></span><span>Amex</span><span class="lv num"><span class="tag">EXAMPLE</span>$63,420</span><span class="lp num">86.6%</span></div><div><span class="dot" style="background:#7ea9f3"></span><span>Apple Card</span><span class="lv num"><span class="tag">EXAMPLE</span>$9,840</span><span class="lp num">13.4%</span></div><div><span class="dot" style="background:var(--line)"></span><span class="off">Chase</span><span class="off">not in yet</span><span class="lp">—</span></div></div>
+      </div>
+    </section>
+    <section class="card" style="grid-area:e">
+      <div class="ch"><h2>Confirm</h2></div>
+      <div class="cb"><p class="line" style="font-size:15px;letter-spacing:-.015em">Two of three years are on file.</p><p class="note" style="margin-top:8px">Amex and Apple year spend is read and correct. Chase is the one still out — attach its year CSV and this total completes.</p></div>
+      <div class="cta"><p class="line" style="color:var(--mute)">Save once the Chase year is in.<span>Amex and Apple are already confirmed.</span></p></div>
+    </section>
+  </div>
+  <p class="note" style="margin-top:auto;padding-top:14px">EXAMPLE figures throughout. Ending balances are typed
+    by you. Year spend is read from the CSV in dollars.</p></div></div>
+</body>
+</html>

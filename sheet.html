@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YNW · Home and Snapshot · Look sheet</title>
+<style>
+  :root{
+    --canvas:#f6f7f9; --panel:#ffffff; --line:#e6e8ee;
+    --ink:#12141a; --mute:#5c6470; --act:#2563eb;
+    --act-soft:#eef3fe; --act-line:#d5e2fb;
+    --in:#16794a; --out:#b4342b; --wait:#8a6212;
+    --r-card:14px; --r-ctl:8px;
+    --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--canvas);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  .page{max-width:1180px;margin:0 auto;padding:56px 32px 110px}
+
+  /* ---------- masthead ---------- */
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--mute);text-transform:uppercase}
+  h1{margin-top:10px;font-size:34px;font-weight:650;letter-spacing:-.04em;line-height:1.1}
+  .stand{margin-top:10px;font-size:17px;letter-spacing:-.018em;color:var(--mute);max-width:66ch}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;margin-top:26px}
+  .facts>div{background:var(--panel);padding:14px 16px}
+  .facts dt{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .facts dd{margin-top:5px;font-size:14.5px;letter-spacing:-.015em}
+  .facts dd small{display:block;margin-top:2px;font-size:12.5px;color:var(--mute);letter-spacing:0}
+
+  /* ---------- sections ---------- */
+  section{margin-top:52px;scroll-margin-top:24px}
+  .eyebrow{display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  h2{font-size:12px;font-weight:700;letter-spacing:.13em;color:var(--mute);text-transform:uppercase}
+  .eyebrow .h2sub{font-size:13.5px;color:var(--mute);letter-spacing:-.01em}
+  .body{margin-top:18px}
+  p{font-size:16px;letter-spacing:-.017em}
+  p+p{margin-top:12px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .lead{font-size:18px;letter-spacing:-.02em}
+  strong{font-weight:650}
+  em{font-style:normal;background:var(--act-soft);box-shadow:inset 0 -1px 0 var(--act-line);
+    border-radius:3px;padding:0 3px}
+
+  /* ---------- device strips ---------- */
+  .screen{margin-top:26px}
+  .screen+.screen{margin-top:40px}
+  .screen-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    flex-wrap:wrap;margin-bottom:14px}
+  .screen-head h3{font-size:17px;font-weight:650;letter-spacing:-.025em}
+  .screen-head .state{font-size:13.5px;color:var(--mute);letter-spacing:-.01em}
+  figure{margin:0}
+  figure img{display:block;width:100%;height:auto;background:var(--panel);
+    border:1px solid var(--line);border-radius:11px}
+  figure.phone img{border-radius:22px}
+  figcaption{margin-top:9px;font-size:13px;line-height:1.42;color:var(--mute);letter-spacing:-.008em}
+  figcaption b{display:block;color:var(--ink);font-weight:600;font-size:12.5px;letter-spacing:.02em;
+    text-transform:uppercase;margin-bottom:3px}
+  figcaption a{color:var(--act);text-decoration:none;font-weight:550;white-space:nowrap}
+  figcaption a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 262px;gap:24px;margin-top:24px;align-items:start}
+
+  /* ---------- before ---------- */
+  .before-wrap{display:grid;grid-template-columns:420px 1fr;gap:32px;align-items:start;margin-top:18px}
+  .before-wrap figure img{background:#f7f3eb;border-radius:11px}
+  .killed{list-style:none}
+  .killed li{position:relative;padding:11px 0 11px 26px;font-size:15px;letter-spacing:-.015em;
+    border-bottom:1px solid var(--line)}
+  .killed li:first-child{padding-top:0}
+  .killed li:last-child{border-bottom:0}
+  .killed li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:1.5px;
+    background:var(--out);border-radius:1px}
+  .killed li:first-child::before{top:7px}
+
+  /* ---------- kept/cut columns ---------- */
+  .why-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;margin-top:20px}
+  .why-cols>div{background:var(--panel);padding:20px 22px}
+  .why-cols h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    margin-bottom:12px}
+  .why-cols .keep h4{color:var(--in)}
+  .why-cols .cut h4{color:var(--out)}
+  .why-cols ul{list-style:none}
+  .why-cols li{font-size:14.5px;line-height:1.45;letter-spacing:-.015em;padding:9px 0}
+  .why-cols li+li{border-top:1px solid var(--line)}
+
+  /* ---------- settle ---------- */
+  .settle{background:var(--panel);border:1px solid var(--act-line);border-radius:var(--r-card);
+    padding:26px 28px;margin-top:20px;box-shadow:0 1px 2px rgba(37,99,235,.05)}
+  .settle h3{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--act);
+    text-transform:uppercase;margin-bottom:12px}
+  .settle p{font-size:17px;letter-spacing:-.02em}
+  .settle .opts{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .settle .opt{border:1px solid var(--line);border-radius:var(--r-ctl);padding:15px 17px;background:#fbfcfd}
+  .settle .opt b{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+  .settle .opt p{font-size:14.5px;letter-spacing:-.015em}
+
+  /* ---------- index ---------- */
+  .index{margin-top:20px;border:1px solid var(--line);border-radius:var(--r-card);
+    background:var(--panel);overflow:hidden}
+  .index a.row,.index div.row{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;
+    padding:12px 18px;text-decoration:none;color:inherit;align-items:baseline}
+  .index .row+.row{border-top:1px solid var(--line)}
+  .index a.row:hover{background:var(--act-soft)}
+  .index .path{font:550 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--act);letter-spacing:-.01em;word-break:break-all}
+  .index div.row .path{color:var(--mute)}
+  .index .what{font-size:13.5px;color:var(--mute);letter-spacing:-.01em}
+  .index .head{background:#fbfcfd}
+  .index .head .path,.index .head .what{font:700 10.5px/1.4 var(--sans);letter-spacing:.12em;
+    text-transform:uppercase;color:var(--mute)}
+
+  .foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--mute);letter-spacing:-.008em}
+
+  @media (max-width:900px){
+    .page{padding:36px 18px 72px}
+    .facts{grid-template-columns:1fr 1fr}
+    .split,.why-cols,.settle .opts{grid-template-columns:1fr}
+    .before-wrap{grid-template-columns:1fr}
+    .pair{grid-template-columns:1fr}
+    .index a.row,.index div.row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<article class="page">
+
+  <p class="kicker">Look sheet · mockup, not shipped code</p>
+  <h1>YNW · Home and Snapshot</h1>
+  <p class="stand">Both screens rebuilt on the Mercury face, at three real sizes: phone&nbsp;390 with a bottom
+    tab bar, iPad&nbsp;1194&times;834 and desktop&nbsp;1440&times;900 with an icon-and-word sidebar over a card grid.
+    Every dollar on this page is <strong>EXAMPLE</strong>.</p>
+
+  <dl class="facts">
+    <div><dt>Product · area</dt><dd>YNW · Home and Snapshot<small>Phone, iPad, desktop</small></dd></div>
+    <div><dt>Face</dt><dd>Mercury<small>Copilot lends one line to Snapshot</small></dd></div>
+    <div><dt>Bones</dt><dd>APP-DESIGN System 2<small>Tokens from DESIGN_IDENTITY.md</small></dd></div>
+    <div><dt>Status</dt><dd>Look-yes / look-no<small>27 August 2026 · no repo code touched</small></dd></div>
+  </dl>
+
+  <!-- ============================================ WHAT / WHY -->
+  <section>
+    <div class="split">
+      <div>
+        <div class="eyebrow"><h2>What</h2></div>
+        <div class="body">
+          <p class="lead">Home and Snapshot, restyled and re-thought, at the three sizes she and Paul
+            actually use.</p>
+          <p>Light gray canvas, white cards, one-pixel gray borders, system sans, one blue for the act.
+            On phone the words live in a bottom tab bar. On iPad and desktop they move to an
+            icon-and-word sidebar and the content becomes a Mercury card grid — not a phone column
+            stretched wide with a word list glued to the left.</p>
+          <p>No cream, no serif, no gold-as-UI. No dashed drop heroes. Not the live app.</p>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow"><h2>Why</h2></div>
+        <div class="body">
+          <p class="lead">Home has to say the hit out loud. Snapshot has to make the numbers
+            trustworthy before anything attaches.</p>
+          <p>Today Home files the answer into four equal cards — Gap, Family, Company, Product bets —
+            so the one number that matters ranks the same as three labels. And Snapshot reported a
+            <em>count</em>: &ldquo;81&rdquo;. Eighty-one what? A row count tells Paul nothing about the year.</p>
+          <p>So: one target on Home, <em>EXAMPLE $7,500/mo</em>, the moves that close it, and what is still
+            out. On Snapshot, dollars — and Copilot&rsquo;s one honest line before you commit them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ BEFORE -->
+  <section>
+    <div class="eyebrow"><h2>Before</h2><span class="h2sub">Home today — cream, serif, gold</span></div>
+    <div class="before-wrap">
+      <figure>
+        <img src="refs/before-home-phone.png" alt="Home before: cream canvas, serif type, gold icons, four equal cards">
+        <figcaption><b>Before · Home</b>Cream <code>#f7f3eb</code>, serif headings, gold used as UI.
+          Gap / Family / Company / Product bets as four equal rows, each with a chevron into somewhere else.</figcaption>
+      </figure>
+      <div>
+        <div class="body" style="margin-top:0">
+          <p>The face is a template, and the structure hides the job. <strong>$7,500/mo still needed</strong>
+            is in there — buried inside the first of four equally weighted cards, in the same type size as
+            &ldquo;this is the bet.&rdquo;</p>
+        </div>
+        <ul class="killed" style="margin-top:20px">
+          <li>Cream canvas, serif type, gold as an interface color</li>
+          <li>Four equal jargon cards that rank the hit with three labels</li>
+          <li>Chevrons everywhere — the answer is always one screen further in</li>
+          <li>&ldquo;OpenAI as the only insight&rdquo; standing in for the intelligence</li>
+          <li>Snapshot reporting a row count instead of dollars</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ AFTER DEFAULT -->
+  <section>
+    <div class="eyebrow"><h2>After · default</h2><span class="h2sub">Home — the state Paul opens into</span></div>
+    <div class="body">
+      <p>One number, one TLDR line, the moves as a quiet list, and the three inputs still out with a
+        single primary: <strong>Finish the picture</strong>, which goes to Snapshot. On iPad and desktop the
+        same content becomes four cards with real density — the hit carries twelve months of product
+        revenue against the target line, and <em>Plan to $7,500</em> shows four product lines that add to
+        exactly the number above them.</p>
+    </div>
+
+    <div class="screen">
+      <div class="screen-head">
+        <h3>Home · desktop 1440 &times; 900</h3>
+        <span class="state">Icon-and-word sidebar · white cards on <code>#f6f7f9</code> · one blue pill</span>
+      </div>
+      <figure>
+        <img src="shots/home-desktop.png" alt="Home after, desktop: the hit $7,500/mo with a 12-month product revenue chart, Still out, Moves, Plan to $7,500">
+        <figcaption><b>Home · desktop</b>Left column: the hit, then the moves. Right column: what is still
+          out with the one primary, then the plan that adds to $7,500.
+          <a href="frames/home-desktop.html">open the live frame &rarr;</a></figcaption>
+      </figure>
+      <div class="pair">
+        <figure>
+          <img src="shots/home-ipad.png" alt="Home after, iPad landscape: same four cards at 1194 by 834">
+          <figcaption><b>Home · iPad 1194 &times; 834</b>Same grid, same sidebar, tighter gutters. The card
+            layout holds — it does not fall back to a column.
+            <a href="frames/home-ipad.html">open the live frame &rarr;</a></figcaption>
+        </figure>
+        <figure class="phone">
+          <img src="shots/home-phone.png" alt="Home after, phone 390: $7,500 a month, moves, still out, Finish the picture">
+          <figcaption><b>Home · phone 390</b>Number, TLDR, Moves, Still out, one pill. Tab bar: Home,
+            Snapshot, Spend, Ask.
+            <a href="frames/home-phone.html">open &rarr;</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ AFTER OPEN -->
+  <section>
+    <div class="eyebrow"><h2>After · open</h2><span class="h2sub">Snapshot — confirm the numbers, then attach</span></div>
+    <div class="body">
+      <p>Copilot lends exactly one thing: <strong>&ldquo;Let&rsquo;s make sure these numbers are correct.&rdquo;</strong>
+        Nothing else — no emoji tags, no category cloud, no dark widgets. Amex, Apple Card and Chase are
+        quiet cards. Ending balance stays a <em>typed field</em> marked &ldquo;you type this.&rdquo; Year spend is
+        <em>dollars read from the CSV</em>, marked &ldquo;from the CSV.&rdquo; The total spells it out:
+        dollars spent across the years on file — not a row count.</p>
+    </div>
+
+    <div class="screen">
+      <div class="screen-head">
+        <h3>Snapshot · Chase empty</h3>
+        <span class="state">One line of what belongs here + <strong>Attach</strong> — no dashed drop</span>
+      </div>
+      <figure>
+        <img src="shots/snapshot-empty-desktop.png" alt="Snapshot after with Chase empty, desktop: Amex and Apple on file, Chase says its year CSV belongs here with an Attach pill">
+        <figcaption><b>Snapshot empty · desktop</b>Amex and Apple carry their year spend. Chase keeps its
+          typed ending balance, says <strong>&ldquo;Chase year CSV belongs here.&rdquo;</strong> and offers
+          <strong>Attach</strong> — the only blue on the screen. The total reads $73,260 with Chase greyed out
+          of the share bar, so the hole is visible instead of implied.
+          <a href="frames/snapshot-empty-desktop.html">open the live frame &rarr;</a></figcaption>
+      </figure>
+      <div class="pair">
+        <figure>
+          <img src="shots/snapshot-empty-ipad.png" alt="Snapshot empty, iPad: three account cards with fields stacked">
+          <figcaption><b>Snapshot empty · iPad</b>At 1194 the two fields stack inside each account card
+            rather than squeezing — the three-up row stays a grid.
+            <a href="frames/snapshot-empty-ipad.html">open the live frame &rarr;</a></figcaption>
+        </figure>
+        <figure class="phone">
+          <img src="shots/snapshot-empty-phone.png" alt="Snapshot empty, phone 390">
+          <figcaption><b>Snapshot empty · phone</b>Three cards, the total, then the line and
+            <strong>Attach</strong>.
+            <a href="frames/snapshot-empty-phone.html">open &rarr;</a></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="screen-head">
+        <h3>Snapshot · Chase loaded</h3>
+        <span class="state">Check the figures, then <strong>Save</strong></span>
+      </div>
+      <figure>
+        <img src="shots/snapshot-loaded-desktop.png" alt="Snapshot after with Chase loaded, desktop: all three years on file, total $101,420, Save">
+        <figcaption><b>Snapshot loaded · desktop</b>Chase&rsquo;s year spend lands at
+          <strong>EXAMPLE $28,160</strong>; the total completes at <strong>$101,420</strong> and the share bar
+          fills in three segments. The typed ending balances are untouched. Confirm says so, then offers
+          <strong>Save</strong>.
+          <a href="frames/snapshot-loaded-desktop.html">open the live frame &rarr;</a></figcaption>
+      </figure>
+      <div class="pair">
+        <figure>
+          <img src="shots/snapshot-loaded-ipad.png" alt="Snapshot loaded, iPad">
+          <figcaption><b>Snapshot loaded · iPad</b>All three years on file, one blue Save.
+            <a href="frames/snapshot-loaded-ipad.html">open the live frame &rarr;</a></figcaption>
+        </figure>
+        <figure class="phone">
+          <img src="shots/snapshot-loaded-phone.png" alt="Snapshot loaded, phone 390">
+          <figcaption><b>Snapshot loaded · phone</b>&ldquo;Check the figures, then save.&rdquo;
+            <a href="frames/snapshot-loaded-phone.html">open &rarr;</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ WHY THIS WAY -->
+  <section>
+    <div class="eyebrow"><h2>Why this way</h2></div>
+    <div class="body">
+      <p>Mercury is the face because it is the one light-canvas dashboard that reads as a serious money
+        product without a skin: white cards, hairline borders, system sans, and a single accent spent
+        only on the act. Everything here is that face on APP-DESIGN System 2 bones — the same tokens at
+        390, 1194 and 1440, not three different designs.</p>
+      <p>Copilot is borrowed once, on Snapshot, for the confirm line. That line is the whole reason the
+        screen exists: the figures get checked before they become the basis of the Home number.</p>
+    </div>
+    <div class="why-cols">
+      <div class="keep">
+        <h4>Kept</h4>
+        <ul>
+          <li>One target on Home — <strong>EXAMPLE $7,500/mo</strong> — at a size nothing else competes with</li>
+          <li>School, insurance, groceries stay. The cut is repeating lifestyle that is none of those</li>
+          <li>Midwest / MWI on the Amex stays — cost of sales, not a family cut</li>
+          <li>Product revenue is the hit; the plan card names the four lines that reach it</li>
+          <li>Ending balances stay typed fields; only year spend comes from the CSV</li>
+          <li>Exactly one primary per screen, always a pill</li>
+          <li>Ask stays a tab, not the place the answer hides</li>
+        </ul>
+      </div>
+      <div class="cut">
+        <h4>Cut</h4>
+        <ul>
+          <li>Cream <code>#f7f3eb</code>, serif headings, gold used as an interface color</li>
+          <li>Four equal Gap / Family / Company / Product-bets cards</li>
+          <li>Row counts anywhere a dollar belongs — no more &ldquo;81&rdquo;</li>
+          <li>Dashed drop heroes; empty is one sentence plus one act</li>
+          <li>Copilot&rsquo;s emoji tags, category cloud and dark widgets</li>
+          <li>A stretched phone column with a word list glued to the left, called desktop</li>
+          <li>Any live balance in a mock or in chat — every figure is labelled EXAMPLE</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ SETTLE -->
+  <section>
+    <div class="eyebrow"><h2>One thing to settle</h2></div>
+    <div class="settle">
+      <h3>Where the attach act lives</h3>
+      <p>Right now <strong>Finish the picture</strong> is Home&rsquo;s primary because Chase, her pay stub and
+        her Apple year are still out. Once those three land, Home has no primary left. Is that correct,
+        or should Home never carry an attach act at all?</p>
+      <div class="opts">
+        <div class="opt">
+          <b>A · as built</b>
+          <p>Home carries <strong>Finish the picture</strong> while the picture is incomplete, then loses its
+            pill entirely. Attach and Save stay Snapshot&rsquo;s. Home ends up with no button — just the
+            number, the moves, and what is still out.</p>
+        </div>
+        <div class="opt">
+          <b>B · Snapshot only</b>
+          <p>Attaching is only ever a Snapshot job. Home always shows the number, the moves and the
+            &ldquo;Still out&rdquo; list as plain rows that navigate — no pill, no state change when the
+            inputs land.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ INDEX -->
+  <section>
+    <div class="eyebrow"><h2>What to click</h2><span class="h2sub">Everything under /workspace/ynw-launch</span></div>
+    <div class="index">
+      <div class="row head"><span class="path">Path</span><span class="what">What it is</span></div>
+      <a class="row" href="frames/home-desktop.html"><span class="path">frames/home-desktop.html</span><span class="what">Home, real desktop 1440&times;900 — start here</span></a>
+      <a class="row" href="frames/home-ipad.html"><span class="path">frames/home-ipad.html</span><span class="what">Home, iPad 1194&times;834</span></a>
+      <a class="row" href="frames/home-phone.html"><span class="path">frames/home-phone.html</span><span class="what">Home, phone 390&times;844</span></a>
+      <a class="row" href="frames/snapshot-empty-desktop.html"><span class="path">frames/snapshot-empty-desktop.html</span><span class="what">Snapshot, Chase empty — the Attach state</span></a>
+      <a class="row" href="frames/snapshot-loaded-desktop.html"><span class="path">frames/snapshot-loaded-desktop.html</span><span class="what">Snapshot, Chase loaded — the Save state</span></a>
+      <div class="row"><span class="path">frames/snapshot-{empty,loaded}-{ipad,phone}.html</span><span class="what">The other four Snapshot frames</span></div>
+      <div class="row"><span class="path">shots/*.png</span><span class="what">The nine renders embedded above, 2&times;</span></div>
+      <div class="row"><span class="path">build.py · shoot.sh</span><span class="what">Regenerate every frame, then re-render the PNGs</span></div>
+      <div class="row"><span class="path">DESIGN_IDENTITY.md</span><span class="what">Tokens and rules — Snapshot line now says dollars, not count</span></div>
+    </div>
+  </section>
+
+  <p class="foot">YNW look sheet · 27 August 2026 · Mercury face, Copilot confirm-line, APP-DESIGN System 2 bones.
+    Every figure is EXAMPLE — no live balances appear here or in any frame. Mockups only: no repo code changed,
+    nothing pushed, PR #18 / #19 untouched.</p>
+
+</article>
+</body>
+</html>
